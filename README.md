@@ -4,6 +4,8 @@ Your AI team: Claude Code, Codex and Gemini CLI working together, led by you.
 
 Mindting = Mind (English), Ting (nors).
 
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+
 ## 1. What it does
 
 Mindting is a local app that turns the AI coding assistants you already use into one team led by you. You write a request once; your main members (for example Claude Code and Codex) answer side by side, you pass a reply to another member for review or let them discuss automatically, and you record the decision. Every round, decision and summary is kept as plain Markdown files on your own PC, so members can search what the team did before, and you can associate the sessions you had in each app with the team. Each member runs with your own subscription and with the permission mode you choose: Read, Write (asking you first) or Auto.

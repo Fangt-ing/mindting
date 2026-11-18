@@ -18,8 +18,8 @@ Mindting is a local app that turns the AI coding assistants you already use into
 
 ### 2.2 Download and start
 
-1. Download the zip for your system from [Releases](../../releases).
-2. Unzip it anywhere and start `ai.team` (`ai.team.exe` on Windows). A browser tab opens at `http://127.0.0.1:4747/`.
+1. Download the program for your system from [Releases](../../releases): `mindting-<version>-windows-amd64.exe` (most Windows PCs), `…-windows-arm64.exe`, `…-darwin-arm64` (Mac with Apple silicon), `…-darwin-amd64` (Intel Mac), `…-linux-amd64`, or `…-linux-arm64`.
+2. Put it in a folder of your choice and start it. On macOS and Linux, make it runnable first: `chmod +x mindting-*`. A browser tab opens at `http://127.0.0.1:4747/`.
 3. The first start makes your team folder in your home folder (`ai.team/teams/team`); you can move it later.
 
 The builds are not yet signed:

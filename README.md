@@ -1,81 +1,101 @@
-# AI team
+# Mindting
 
-Your AI team: Claude Code, Codex and Gemini CLI working together, led by you.
+**Your AI team: Claude Code, Codex, Gemini CLI, and local models working together, led by you.**
 
-Mindting = Mind (English), Ting (nors).
+![Claude proposes a plan in a team session, and Codex reviews it in the same round](images/session-dark.png)
 
-What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+Mindting = Mind (English) + Ting (Norwegian). Inside the app it is still called ai.team. The pictures show an invented project.
+
+**This is a beta.** It is used daily on Windows and was used for two weeks on one Linux PC; expect rough edges, and keep your work under version control. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## 1. What it does
 
-Mindting is a local app that turns the AI coding assistants you already use into one team led by you. You write a request once; your main members (for example Claude Code and Codex) answer side by side, you pass a reply to another member for review or let them discuss automatically, and you record the decision. Every round, decision and summary is kept as plain Markdown files on your own PC, so members can search what the team did before, and you can associate the sessions you had in each app with the team. Each member runs with your own subscription and with the permission mode you choose: Read, Write (asking you first) or Auto.
+Mindting is a local app that turns the AI apps you already use into one team:
+
+1. **One request, several answers.** The members you lit answer one after another, each seeing what was said before, or discuss it among themselves. No copying between apps.
+2. **You decide.** Agreement between members is not a decision; yours is recorded, and they follow it from then on.
+3. **You see and control what they do.** Each member has its own permission, and each reply shows its steps: what it read, changed, and ran, and what you allowed or denied.
+4. **The team remembers.** Secretaries, for example a local model, write the summaries, and you and the members can search all earlier sessions.
+5. **It is yours.** Everything is kept as plain files on your own PC, mostly Markdown.
+
+![A reply with an email ready to copy, the changed files, and the activity beside it](images/activity-dark.png)
 
 ## 2. How to use
 
-### 2.1 Prerequisites
+### 2.1 What you need
 
-1. At least one member app installed and signed in: [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Codex CLI](https://github.com/openai/codex) or [Gemini CLI](https://github.com/google-gemini/gemini-cli). Mindting runs them with your own subscriptions; it never handles your sign-in.
-2. Windows, macOS, or Linux (64-bit, x86 or ARM).
-3. A current web browser: the app opens in a browser tab.
+1. Windows 11 or Linux on a 64-bit x86 PC. Windows 10 is not tested; there are no programs for macOS or ARM.
+2. A current web browser: the app opens in a browser tab.
+3. At least one member:
+
+<table>
+<tr><th>Member</th><th>Needs</th><th>Can do</th></tr>
+<tr><td><a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>, <a href="https://github.com/openai/codex">Codex CLI</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>The app installed, and you signed in there with your own account</td><td>Answer, read and change files, run commands, as far as you permit</td></tr>
+<tr><td>A local model through <a href="https://ollama.com">Ollama</a></td><td>Ollama and a downloaded model; no account</td><td>Answer in text and write summaries. It cannot open files or run anything: paste the text it needs</td></tr>
+</table>
+
+Mindting starts each app's own, unmodified program on your PC. You sign in in that app, and Mindting never handles your sign-in. What the members use counts against your own plan, and each provider's terms apply to you: check that your plan allows this kind of use.
 
 ### 2.2 Download and start
 
-1. Download the program for your system from [Releases](../../releases): `mindting-<version>-windows-amd64.exe` (most Windows PCs), `…-windows-arm64.exe`, `…-darwin-arm64` (Mac with Apple silicon), `…-darwin-amd64` (Intel Mac), `…-linux-amd64`, or `…-linux-arm64`.
-2. Put it in a folder of your choice and start it. On macOS and Linux, make it runnable first: `chmod +x mindting-*`. A browser tab opens at `http://127.0.0.1:4747/`.
-3. The first start makes your team folder in your home folder (`ai.team/teams/team`); you can move it later.
+1. Download the program from [Releases](../../releases): `mindting-<version>-windows-amd64.exe` or `mindting-<version>-linux-amd64`.
+2. Put it in a folder of your choice and start it; there is nothing to install. On Linux, make it runnable first: `chmod +x mindting-*`. A browser tab opens at `http://127.0.0.1:4747/`.
+3. The program is not signed, so Windows SmartScreen may warn about an unknown publisher: *More info*, then *Run anyway*.
+4. The first start makes your profile in your home folder, `ai.team/<your user name>`. Everything you work with is in it. Close the last tab and the app stops by itself.
 
-The builds are not yet signed:
-
-1. **Windows:** SmartScreen may warn about an unknown publisher. Choose *More info*, then *Run anyway*.
-2. **macOS:** open it once with right-click, *Open*, or allow it under *System Settings*, *Privacy & Security*.
-
-### 2.3 A team round
+### 2.3 A first round
 
 ```mermaid
 flowchart LR
-  H["You: a request"] --> M1["Main member: Claude Code"]
-  H --> M2["Main member: Codex"]
-  M1 -->|"Relay for review"| A["Assistant: Gemini CLI"]
+  H["You: a request"] --> M1["Speaker 1"]
+  M1 --> M2["Speaker 2"]
   M2 --> D["You: the decision"]
-  A --> D
-  D --> R[("Team folder: record, decisions, memory")]
+  D --> R[("Profile: sessions, decisions, memory")]
+  S["Secretary"] -->|"summaries"| R
   R -.->|"searched in later rounds"| M1
 ```
 
-1. **Add a team project:** *＋ New project* in the sidebar, then choose the folder you work in.
-2. **Add members:** the ＋ in a role (Main, Assistant, Bench) opens the member catalog; pick an installed app. Drag members between roles.
-3. **Start a team session:** the ＋ next to the project.
-4. **Ask:** write your request in the chat box and press ➤ (Ctrl+Enter). The main members reply side by side; while they work, ➤ turns into ■ to stop them.
+1. **New project** in the sidebar: choose the folder you work in. It starts with a first team session.
+2. **Add a member:** the ＋ at the end of the speaker bar, above the chat box, opens the member catalog. A local model joins as a secretary; to let it answer too, rest on its chip and turn on *Speak*.
+3. **Choose who speaks:** click a member's chip to light it or put it out; drag the chips to change the order.
+4. **Ask:** write in the chat box and press ➤ (Ctrl+Enter). The lit speakers reply in order; ■ stops them. Type @ to point at a file, a folder, an earlier round, and more.
+5. **Discuss:** light the *speaker* label to let the members discuss, and set how many times it goes round at most.
+6. **Decide:** write your decision and press *Decision*. Members see it from then on.
+7. **Summaries:** light a secretary and the *secretary* label. Each point has an ID you can refer to: δ a decision, π something open, φ a fact, κ a conclusion, λ a file or document.
 
-![A team session: the request, then the replies of claude and codex with code and a table](images/session-dark.png)
-
-5. **Relay:** click *Relay ▾* on a reply, tick the members who should review it, write what you want from them, and click *Relay*. Double-click *Relay* to let the members discuss on their own, up to a limit you set.
-6. **Decide:** write your decision in the chat box and press *Decision*. It is recorded, and members see it from then on.
-
-![The review by gemini and the decision recorded at the end of the session](images/decision-dark.png)
-
-7. **Keep what matters:** *Summarize* a session into the project memory; members search the team folder instead of reading everything again.
-8. **Bring in what came before:** a session's ⋯ menu, *Member sessions…*, associates the sessions you had in Claude Code, Codex or Gemini CLI with the team session.
+![A summary: one decision, one open point, two facts, and one file, each with its ID](images/summary-dark.png)
 
 ### 2.4 Permissions
 
-The pill next to *Decision* sets the mode for the whole team, the pill under each role sets it per role, and a click on a member sets its own mode. The team and role tiers use three levels: **Read**, **Write** (the member asks you first, where its app can ask) and **Auto** (it works without asking; its app blocks risky steps). Each member also offers its own app's modes:
+You choose what each member may do, in its menu (rest on its chip). The model and the effort are chosen there too:
 
-![A Claude Code member's own permission modes: Read, Plan, Ask, Accept edits, Auto](images/permissions-dark.png)
+![The menu of a member, with its permission set to Ask](images/permissions-dark.png)
 
-When a Claude Code member in *Ask* or *Accept edits* wants to edit a file or run a command, the question appears in its reply panel with *Allow*, *Allow Bash for this reply* (for the tool it asks about) and *Deny*.
+<table>
+<tr><th>Mode</th><th>The member may</th></tr>
+<tr><td>None</td><td>See file names only</td></tr>
+<tr><td>Read (default)</td><td>Read files; every change or command is refused</td></tr>
+<tr><td>Ask</td><td>Change files and run commands after you allow each one</td></tr>
+<tr><td>This round</td><td>The same, and your first yes holds for the rest of that reply</td></tr>
+<tr><td>Full</td><td>Change files and run commands without asking. Use it only where you can undo everything</td></tr>
+</table>
 
 ### 2.5 Address and port
 
-Mindting listens on `127.0.0.1:4747`, an address of your PC only. If something else already uses it, choose another port or another loopback address (such as `127.0.0.2`) in *Settings*, *This PC*, *Address*; it applies from the next start. For one start, use `ai.team -host 127.0.0.2 -port 4800`.
+Mindting listens on `127.0.0.1:4747`, an address only your own PC can reach. If something else uses it, choose another port in *Profile…*, *This PC*, or start it once with `-port 4800`.
 
 ## 3. Privacy
 
-1. The app listens on this PC only. Phone access is off until you turn it on.
-2. Your team folder, sessions and memory stay on your PC as plain files.
-3. Members' own session stores are only read, never changed.
-4. Nothing is sent anywhere except what your member apps send to their own providers.
+1. Your profile stays on your PC as plain files. Mindting has no account, no server, and sends no usage data.
+2. Your requests, and the files a member reads, go to that member's provider, as when you use its app directly. A local model sends nothing out.
+3. Mindting itself goes online only to see whether a newer version of an installed member app is published (registry.npmjs.org, every six hours), and when you open a page, install, or download something in the member catalog.
+4. **Your profile is private: never put it in a public repository.** It holds full copies of your members' sessions, with everything they read and wrote, and may hold passwords or keys that were in them.
+5. To continue a session on another PC, Mindting can put the sessions your profile carries back into the folders where the member apps look for them. *Profile…*, *Member sessions* turns this off.
 
-## 4. License
+## 4. Reporting a problem
 
-The license is not decided yet. Until it is, all rights are reserved: you may download and use the released app, but not redistribute or modify it. The included third-party software keeps its own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Open an [issue](../../issues) with the version (it is in the name of the file you downloaded), your system, what you did, and what happened. Do not attach your profile, a session file, or a whole log: copy the few lines that matter, and take out names, paths, and keys first.
+
+## 5. License
+
+Free to use, also at work, and free to share unchanged. You may not sell it, change it, or charge for a product or service whose value comes substantially from it. What you make with it is yours. The [license text](LICENSE) decides; this is only a summary. The included third-party software keeps its own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

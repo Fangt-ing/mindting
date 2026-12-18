@@ -2,7 +2,7 @@
 
 All notable changes to Mindting (still called ai.team inside the app) are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): `0.y.z` while the app is in its first development, with `-beta.N` before a version is final.
 
-## [Unreleased]
+## [0.1.0-beta.2] - 2026-12-18
 
 ### Changed
 
@@ -164,8 +164,8 @@ All notable changes to Mindting (still called ai.team inside the app) are listed
 141. **Claude's output tokens in the usage log:** the log took Claude's output from the stream, whose counts run on while a call streams, and showed a few tokens for a long reply; it now takes the run's total (ai.team.md 6.11.7).
 142. **The activity files point into the kept member sessions:** each member's activity names its own session in the profile's `sources/`, and each tool step its ID there, so the full call, result and reasoning can be found (ai.team.md 6.9.8).
 143. **The search tool finds the members' own sessions:** with member_sessions, search_team searches the kept member sessions for tool calls, results and readable reasoning, by keyword; a tool call ID from an activity file finds that call. The ai.team app reads them once at start in the background (about 26 s and 210 MB of memory for a 760 MB store) and afterwards only what was added (ai.team.md 7.15.7).
-144. **A cold, large conversation is not resumed:** when a member's conversation is over 60K tokens and has not been used for more than an hour (its cache has died), its next turn starts a new conversation instead of writing the whole old one into the cache again. The new one gets the turn's prompt, the 3 team rounds before it, the latest summary as an index, and the member's work notes; the rest it finds with the search tool. The earlier conversations stay in the team session's chain, kept in the profile and searchable. The usage log now also records each run's context size (ai.team.md 6.11.8.5, 6.11.8.6).
-145. **Resume missed conversation:** a speaker's member menu takes back the conversation the last miss set aside: the next turn resumes it in full, at the cost of writing it into the cache again, and the member goes on in it. Hovering it says what it does, or why it is greyed out (ai.team.md 6.11.8.6.1).
+144. **A cold, large conversation is not resumed:** when a member's conversation is over 60K tokens and has not been used for a while, its next turn starts a new conversation instead of writing the whole old one into the cache again. The new one gets the turn's prompt, the 3 team rounds before it, the latest summary as an index, and the member's work notes; the rest it finds with the search tool. The earlier conversations stay in the team session's chain, kept in the profile and searchable. The usage log now also records each run's context size (ai.team.md 6.11.8.5, 6.11.8.6).
+145. **Continue source session…:** a speaker's member menu goes back to its earlier conversation in its app, which ai.team set aside after a long pause: the next turn sends it again in full, and the member goes on in it. Hovering it says what it is; a click first asks you to confirm, with what it costs (ai.team.md 6.11.8.6.1).
 146. **Members inherit the team rules:** before each run ai.team keeps the team rules block in each member app's own rules file (CLAUDE.md, AGENTS.md, GEMINI.md) current by itself, so the turn prompts no longer repeat rules and a new conversation is no longer told to read the team rules file. A local model, or a run outside the project folder, gets the team rules in its prompt instead (ai.team.md 7.3.9).
 147. **Team rules:** no making things up, and sources for what is uncertain or derived (3.1, 3.3); Greek letters written as themselves everywhere, code included (4.7); a team discussion reply gives only what is new (4.10); the rule on members' own files is now a team rule (1.8), also in the rules template for new teams.
 148. **Reply window and member settings:**
@@ -210,6 +210,12 @@ All notable changes to Mindting (still called ai.team inside the app) are listed
 177. **License:** free to use, also at work, and to share unchanged; not to sell or to change.
 178. **The README shows the app** as it is now, with new pictures.
 179. **A member's menu** shows an available update on a line of its own; it ran into the word before it (4.2.3).
+180. **Allow and Deny stay in view:** a long command in a question in the activity pane scrolls within the question, so you can read all of it and the buttons stay under it; it hid the buttons (6.9.7).
+181. **A step opens on a click** to all of what it was used on and its result; each step stays one line until then (6.9.8).
+182. **No files in your working folders:** ai.team no longer writes or reads `CLAUDE.md`, `AGENTS.md` or `GEMINI.md` in a working folder; a member working there gets the team rules in its prompt, and *Sync team rules…* writes nothing there either. In a project folder in the profile, ai.team keeps them as before (7.3.3, 7.3.9).
+183. **A tab stays on its team session:** it goes to another session only when you open one in it, or when its own session is gone. A late answer to an earlier action, project files that could not be read for a moment, or another tab or the phone opening a session could move it without you, and your next request then went to that session (7.1.10.2).
+184. **Every action is in the debug log:** each action a tab or the phone asks for, with the team session and its name; each tab's opening, its switches to another session with what caused them, and states of another session it did not follow; and each state stream's opening and closing. No text you write is logged (13.8.1).
+185. **Images in the reply window are thumbnails,** the size of those in the chat box: a click opens them over the page, where you can zoom with the wheel, move them by dragging, and see them in full size; Ctrl+click still opens a new tab (5.8.1.2).
 
 ## [0.1.0-beta.1] - 2026-11-18
 
@@ -232,5 +238,5 @@ The first public beta.
 2. Codex and Gemini CLI members cannot ask for permission while they run for the team; they work within their sandbox instead.
 3. The app's text is in English only.
 
-[Unreleased]: https://github.com/Fangt-ing/mindting/compare/v0.1.0-beta.1...HEAD
+[0.1.0-beta.2]: https://github.com/Fangt-ing/mindting/releases/tag/v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/Fangt-ing/mindting/releases/tag/v0.1.0-beta.1
